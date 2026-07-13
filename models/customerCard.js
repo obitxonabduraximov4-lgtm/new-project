@@ -1,0 +1,46 @@
+module.exports = (sequelize, DataTypes) => {
+    const CustomerCard = sequelize.define('CustomerCard', {
+        id: {
+            type: DataTypes.BIGINT,
+            autoIncrement: true,
+            primaryKey: true,
+        },
+        customer_id: {
+            type: DataTypes.BIGINT,
+        },
+        name: {
+            type: DataTypes.STRING,
+            allowNull: false,
+        },
+        phone: {
+            type: DataTypes.STRING,
+        },
+        number: {
+            type: DataTypes.STRING,
+            allowNull: false,
+        },
+        year: {
+            type: DataTypes.CHAR(4),
+        },
+        month: {
+            type: DataTypes.CHAR(2),
+        },
+        is_active: {
+            type: DataTypes.BOOLEAN,
+            defaultValue: true,
+        },
+        is_main: {
+            type: DataTypes.BOOLEAN,
+            defaultValue: false,
+        },
+    });
+
+    CustomerCard.associate = (models) => {
+        CustomerCard.belongsTo(models.Customer, {
+            foreignKey: 'customer_id',
+            as: 'customer',
+        });
+    };
+
+    return CustomerCard;
+};
